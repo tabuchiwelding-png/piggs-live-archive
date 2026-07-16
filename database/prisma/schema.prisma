@@ -1,0 +1,36 @@
+# Prisma schema for piggs-live-archive
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum ShowStatus {
+  AVAILABLE
+  SOLD_OUT
+  DISCONTINUED
+  ENDED
+  UNKNOWN
+}
+
+enum VerificationStatus {
+  UNVERIFIED
+  VERIFIED
+}
+
+model Show {
+  id                 String              @id @default(uuid())
+  title              String
+  description        String?
+  scheduledAt        DateTime?
+  status             ShowStatus          @default(UNKNOWN)
+  source             String?             // e.g., URL or note about where the info came from
+  confidence         Float?              // 0.0 - 1.0 estimated confidence
+  verificationStatus VerificationStatus  @default(UNVERIFIED)
+  createdAt          DateTime            @default(now())
+  updatedAt          DateTime            @updatedAt
+}
