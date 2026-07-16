@@ -1,0 +1,35 @@
+{
+  "name": "piggs-live-archive",
+  "version": "0.1.0",
+  "description": "Complete PIGGS live performance archive with verified sources",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "pnpm -r dev",
+    "build": "pnpm -r build",
+    "test": "pnpm -r test",
+    "test:ci": "pnpm -r test:ci",
+    "lint": "pnpm -r lint",
+    "typecheck": "pnpm -r typecheck",
+    "db:setup": "cd database && pnpm setup",
+    "db:reset": "cd database && pnpm reset",
+    "db:seed": "cd database && pnpm seed",
+    "precommit": "pnpm lint && pnpm typecheck && pnpm test"
+  },
+  "workspaces": [
+    "frontend",
+    "backend",
+    "database"
+  ],
+  "keywords": [
+    "piggs",
+    "archive",
+    "idol",
+    "japan",
+    "live",
+    "music",
+    "pwa"
+  ],
+  "author": "Community",
+  "license": "MIT"
+}
