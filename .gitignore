@@ -1,42 +1,24 @@
-# Environment
+# Node modules
+node_modules/
+
+# Env
 .env
 .env.local
 .env.*.local
 
-# Dependencies
-node_modules/
-*.lock
-pnpm-lock.yaml
-yarn.lock
-
-# Build outputs
-dist/
-build/
+# Next build
 .next/
-out/
 
-# IDE
-.vscode/
-.idea/
-*.swp
-*.swo
-*~
-.DS_Store
-
-# Testing
-coverage/
-.nyc_output/
+# Prisma
+prisma/migrations/
 
 # Logs
 logs/
 *.log
 
-# Database
-*.db
-*.sqlite
-.postgres
+# Dist
+dist/
+build/
 
-# Temp files
-.cache/
-tmp/
-temp/
+# Mac
+.DS_Store

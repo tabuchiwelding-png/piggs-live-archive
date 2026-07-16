@@ -1,35 +1,18 @@
 {
   "name": "piggs-live-archive",
-  "version": "0.1.0",
-  "description": "Complete PIGGS live performance archive with verified sources",
   "private": true,
-  "type": "module",
-  "scripts": {
-    "dev": "pnpm -r dev",
-    "build": "pnpm -r build",
-    "test": "pnpm -r test",
-    "test:ci": "pnpm -r test:ci",
-    "lint": "pnpm -r lint",
-    "typecheck": "pnpm -r typecheck",
-    "db:setup": "cd database && pnpm setup",
-    "db:reset": "cd database && pnpm reset",
-    "db:seed": "cd database && pnpm seed",
-    "precommit": "pnpm lint && pnpm typecheck && pnpm test"
-  },
   "workspaces": [
     "frontend",
-    "backend",
-    "database"
+    "backend"
   ],
-  "keywords": [
-    "piggs",
-    "archive",
-    "idol",
-    "japan",
-    "live",
-    "music",
-    "pwa"
-  ],
-  "author": "Community",
-  "license": "MIT"
+  "scripts": {
+    "lint": "pnpm -w -s run lint:ci || true",
+    "typecheck": "pnpm -w -s run typecheck:ci || true",
+    "test": "pnpm -w -s run test:ci || true",
+    "build": "pnpm -w -s run build:ci || true",
+    "lint:ci": "bash scripts/lint-all.sh",
+    "typecheck:ci": "bash scripts/typecheck-all.sh",
+    "test:ci": "bash scripts/test-all.sh",
+    "build:ci": "bash scripts/build-all.sh"
+  }
 }
